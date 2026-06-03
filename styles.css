@@ -1,0 +1,194 @@
+/* ─── KAND · Plot Detail · Buy ──────────────────────────────
+   Design tokens first, then per-component styles.
+   Names match the React components so it's easy to map each
+   block to a UMG widget in Unreal.
+   ─────────────────────────────────────────────────────────── */
+
+:root {
+  /* Surface */
+  --pd-bg:           #0e1018;      /* outer / map dark */
+  --pd-sheet:        #14171f;      /* bottom sheet */
+  --pd-sheet-2:      #1a1d27;      /* nested cards */
+  --pd-sheet-3:      #1f232e;      /* stat cards */
+  --pd-divider:      rgba(255,255,255,0.06);
+  --pd-grid-line:    rgba(255,255,255,0.06);
+
+  /* Text */
+  --pd-text:         #ffffff;
+  --pd-text-2:       #9ea1b2;
+  --pd-text-3:       #6b6e7d;
+
+  /* Brand colors */
+  --pd-gold:         #f7b801;
+  --pd-gold-soft:    rgba(247,184,1,0.16);
+  --pd-gold-border:  rgba(247,184,1,0.55);
+  --pd-green:        #10b981;
+  --pd-green-soft:   rgba(16,185,129,0.14);
+  --pd-green-border: rgba(16,185,129,0.55);
+  --pd-cyan:         #06b6d4;
+  --pd-cyan-soft:    rgba(6,182,212,0.10);
+  --pd-cyan-border:  rgba(6,182,212,0.35);
+
+  /* Radii */
+  --pd-r-sm: 10px;
+  --pd-r-md: 14px;
+  --pd-r-lg: 18px;
+  --pd-r-xl: 24px;
+  --pd-r-pill: 999px;
+
+  /* Frame */
+  --pd-frame-w: 393px;
+  --pd-frame-h: 852px;
+  --pd-frame-radius: 44px;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: #0a0c12;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--pd-text);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ── Stage (centered viewport) ─────────────────────────── */
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+}
+
+/* ── Phone frame ───────────────────────────────────────── */
+.phone {
+  width: var(--pd-frame-w);
+  height: var(--pd-frame-h);
+  border-radius: var(--pd-frame-radius);
+  background: var(--pd-bg);
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 30px 80px rgba(247,184,1,0.18),
+    0 0 0 1px rgba(255,255,255,0.04),
+    inset 0 0 0 1px rgba(255,255,255,0.02);
+}
+
+/* ── Status bar (iOS-like) ─────────────────────────────── */
+.statusbar {
+  position: relative; z-index: 5;
+  height: 47px;
+  padding: 0 28px 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 16px; font-weight: 600; letter-spacing: -0.2px;
+  color: var(--pd-text);
+}
+.statusbar .right { display: flex; align-items: center; gap: 6px; color: var(--pd-text); }
+
+/* ── Top floating bar (balance pill) ───────────────────── */
+.topbar {
+  position: absolute; top: 60px; right: 18px; z-index: 6;
+  display: flex; align-items: center;
+}
+
+/* ── Balance pill ──────────────────────────────────────── */
+.balance-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px 6px 6px;
+  background: #1f1a07;
+  border: 1px solid var(--pd-gold-border);
+  border-radius: var(--pd-r-pill);
+  color: var(--pd-gold);
+  font-size: 13px; font-weight: 700;
+  box-shadow: 0 4px 14px rgba(247,184,1,0.22);
+}
+
+/* ── Map (background grid + plot hotspot) ──────────────── */
+.map {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 75% 25%, rgba(247,184,1,0.10), transparent 45%),
+    var(--pd-bg);
+}
+.map-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--pd-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pd-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -8px -8px;
+  /* Subtle dot at intersections */
+  mask-image: linear-gradient(180deg, #000 0%, #000 75%, rgba(0,0,0,0.4) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 75%, rgba(0,0,0,0.4) 100%);
+}
+
+/* a few darker cells to give the grid texture */
+.map-cell {
+  position: absolute;
+  width: 64px; height: 64px;
+  background: rgba(255,255,255,0.015);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* ── Plot hotspot (the glowing plot) ───────────────────── */
+.hotspot {
+  position: absolute;
+  width: 64px; height: 64px;
+  transform: translate(-50%, -50%);
+  display: grid; place-items: center;
+}
+.hotspot .ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid var(--pd-gold);
+  opacity: 0.55;
+}
+.hotspot .ring-1 { width: 100%; height: 100%; }
+.hotspot .ring-2 { width: 150%; height: 150%; opacity: 0.32; }
+.hotspot .ring-3 { width: 200%; height: 200%; opacity: 0.18; border-width: 1px; }
+.hotspot .plot-tile {
+  position: relative;
+  width: 38px; height: 38px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #ffd24d 0%, #f7b801 55%, #c68900 100%);
+  box-shadow:
+    0 8px 24px rgba(247,184,1,0.55),
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    inset 0 -1px 0 rgba(0,0,0,0.25);
+}
+
+/* pulse animation on outer ring */
+@keyframes pd-pulse {
+  0%   { transform: scale(1);   opacity: 0.4; }
+  100% { transform: scale(1.6); opacity: 0;   }
+}
+.hotspot .pulse {
+  position: absolute;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  border: 1.5px solid var(--pd-gold);
+  animation: pd-pulse 1.8s ease-out infinite;
+}
+
+/* ── Hint bubble ───────────────────────────────────────── */
+.hint {
+  position: absolute;
+  background: var(--pd-gold);
+  color: #1a1300;
+  padding: 11px 13px;
+  border-radius: 12px;
+  font-size: 13px; line-height: 1.35;
+  width: 130px;
+  box-shadow: 0 6px 18px rgba(247,184,1,0.35);
+  font-weight: 600;
+}
+.hint .hint-title { display: flex; align-items: center; gap: 6px; font-weight: 800; }
+.hint .hint-foot  { font-size: 11px; font-weight: 600; opacity: 0.75; margin-top: 4px; }
+.hint::before {
+  /* Arrow pointer to hotspot */
+  content: ""; position: absolute;
+  left: -8px; top: 18px;
+  border: 8px solid transparent;
+  border-right-color: var(--pd-gold);
+  border-left: 0;
+}

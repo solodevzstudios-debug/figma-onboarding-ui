@@ -1,0 +1,191 @@
+/* ─── Bottom sheet ─────────────────────────────────────── */
+.sheet {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  background: var(--pd-sheet);
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  padding: 14px 20px 28px;
+  box-shadow: 0 -8px 30px rgba(0,0,0,0.45);
+  z-index: 10;
+}
+.sheet .grabber {
+  display: flex; justify-content: center; margin-bottom: 14px;
+}
+
+/* ── Tag pill row ──────────────────────────────────────── */
+.tag-row { display: flex; gap: 10px; margin-bottom: 14px; }
+
+.tag-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--pd-r-pill);
+  font-size: 11px; font-weight: 800; letter-spacing: 0.5px;
+  border: 1px solid;
+}
+.tag-pill.gold  { color: var(--pd-gold);  background: var(--pd-gold-soft);  border-color: var(--pd-gold-border); }
+.tag-pill.green { color: var(--pd-green); background: var(--pd-green-soft); border-color: var(--pd-green-border); }
+
+/* ── Title block ───────────────────────────────────────── */
+.title-block { margin-bottom: 14px; }
+.title-block .name {
+  font-size: 24px; font-weight: 800; letter-spacing: -0.4px;
+  line-height: 1.15; margin: 0;
+}
+.title-block .name-ar {
+  font-size: 14px; color: var(--pd-gold);
+  margin-top: 4px;
+  font-family: 'Inter', 'Noto Sans Arabic', system-ui, sans-serif;
+  direction: rtl; text-align: left;
+}
+.title-block .location {
+  font-size: 12px; color: var(--pd-text-2);
+  margin-top: 8px;
+}
+
+/* ── Stat grid ─────────────────────────────────────────── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.stat-card {
+  background: var(--pd-sheet-3);
+  border: 1px solid var(--pd-divider);
+  border-radius: var(--pd-r-md);
+  padding: 12px 14px;
+}
+.stat-card .label {
+  font-size: 11px; color: var(--pd-text-2);
+  margin-bottom: 4px; font-weight: 500;
+}
+.stat-card .value {
+  font-size: 16px; font-weight: 800; color: var(--pd-text);
+  letter-spacing: -0.2px;
+}
+.stat-card .sub {
+  font-size: 10px; color: var(--pd-text-3); margin-top: 2px; font-weight: 500;
+}
+.stat-card.tone-green .value { color: var(--pd-green); }
+
+/* ── About card ────────────────────────────────────────── */
+.about-card {
+  background: var(--pd-cyan-soft);
+  border: 1px solid var(--pd-cyan-border);
+  border-radius: var(--pd-r-md);
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+.about-card .label {
+  font-size: 12px; font-weight: 700; color: var(--pd-cyan);
+  margin-bottom: 6px;
+}
+.about-card .body { font-size: 12px; color: var(--pd-text); line-height: 1.5; }
+.about-card .body p { margin: 0; }
+.about-card .body p + p { margin-top: 2px; }
+
+/* ── Claim CTA ─────────────────────────────────────────── */
+.claim-btn {
+  width: 100%;
+  border: 0;
+  background: linear-gradient(180deg, #16d28f 0%, #0fa572 100%);
+  color: #062e1f;
+  border-radius: var(--pd-r-pill);
+  padding: 14px 18px 14px;
+  font-family: inherit;
+  font-size: 16px; font-weight: 800; letter-spacing: -0.2px;
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  box-shadow:
+    0 10px 28px rgba(16,185,129,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.35),
+    inset 0 -2px 0 rgba(0,0,0,0.15);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.claim-btn .label-en {
+  display: block;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+.claim-btn:hover { transform: translateY(-1px); }
+.claim-btn:active { transform: translateY(1px); box-shadow: 0 4px 12px rgba(16,185,129,0.4); }
+.claim-btn .sublabel {
+  display: block;
+  font-size: 11px; font-weight: 600; opacity: 0.7;
+  direction: rtl;
+  line-height: 1.6;
+  font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+  white-space: nowrap;
+}
+
+/* ── Secondary action ──────────────────────────────────── */
+.secondary-action {
+  text-align: center;
+  font-size: 12px;
+  color: var(--pd-text-2);
+  margin-top: 12px;
+  background: transparent; border: 0;
+  width: 100%; cursor: pointer;
+  font-family: inherit;
+}
+.secondary-action b { color: var(--pd-text); font-weight: 600; }
+.secondary-action:hover { color: var(--pd-text); }
+
+/* ── Tools panel (Dev / Unreal handoff helper) ─────────── */
+.tools {
+  position: fixed; left: 20px; bottom: 20px; z-index: 100;
+  background: rgba(20,23,31,0.94);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  width: 240px;
+  font-size: 12px;
+  color: #d4d6e0;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+}
+.tools h4 {
+  margin: 0 0 8px; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: #9ea1b2; font-weight: 700;
+}
+.tools p { margin: 0 0 12px; color: #9ea1b2; line-height: 1.5; }
+.tools .row { display: flex; flex-direction: column; gap: 6px; }
+.tools button {
+  background: #232838; border: 1px solid #2e3447;
+  color: #fff; padding: 7px 10px; border-radius: 8px;
+  font-size: 11px; font-weight: 500; cursor: pointer; font-family: inherit;
+  text-align: left;
+  display: flex; align-items: center; gap: 6px;
+}
+.tools button:hover { background: #2c3245; }
+.tools .legend {
+  margin-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 10px;
+}
+.tools .legend-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; color: #9ea1b2;
+  margin-bottom: 4px;
+}
+.tools .legend-row .sw {
+  width: 10px; height: 10px; border-radius: 3px;
+}
+
+/* Component highlight outlines (toggle from tools panel) */
+.phone.show-outlines [data-component] {
+  outline: 1.5px dashed rgba(0,229,255,0.6);
+  outline-offset: 1px;
+  position: relative;
+}
+.phone.show-outlines [data-component]::before {
+  content: attr(data-component);
+  position: absolute; top: -16px; left: 0;
+  background: rgba(0,229,255,0.95); color: #001218;
+  font-size: 9px; font-weight: 800; letter-spacing: 0.4px;
+  padding: 2px 5px; border-radius: 3px;
+  z-index: 100; pointer-events: none;
+  white-space: nowrap;
+}
